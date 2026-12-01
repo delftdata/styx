@@ -7,7 +7,7 @@ services:
       context: ../..
       dockerfile: obol/working-example/Dockerfile
     image: dev/styx-wdm-demo-async:latest
-    command: watchmedo auto-restart --recursive --patterns="*.py" --directory="." --debug-force-polling -- python app.py
+    command: watchmedo auto-restart --recursive --patterns="*.py;**/*.py" --directory="." --debug-force-polling -- python app.py
     environment:
       - STYX_HOST=coordinator
       - STYX_PORT=8888
